@@ -5,7 +5,7 @@
   const S = window.Silnik;
   const KLUCZ = 'tysiac';
   const KOLORY = ['pik', 'trefl', 'karo', 'kier'];
-  const FIGURY = [['A', 'as', 11], ['10', 'dziesiątka', 10], ['K', 'król', 4], ['D', 'dama', 3], ['W', 'walet', 2]];
+  const FIGURY = [['A', 'as', 11], ['10', 'dziesiątka', 10], ['K', 'król', 4], ['Q', 'dama', 3], ['J', 'walet', 2]];
 
   const $ = (selektor, w = document) => w.querySelector(selektor);
   const ZNAKI = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -191,7 +191,7 @@
   }
   const OKLADKA = `<svg viewBox="0 0 190 168" aria-hidden="true">
     ${kartaOkladki('K', 12, 32, -9, '<path d="M29 58l-3-22 12 10 11-15 11 15 12-10-3 22z"/><circle cx="26" cy="33" r="3"/><circle cx="49" cy="28" r="3"/><circle cx="72" cy="33" r="3"/>')}
-    ${kartaOkladki('D', 86, 20, 8, '<path d="M30 58c-1-6-2-10-4-14 8 5 15 3 23-7 8 10 15 12 23 7-2 4-3 8-4 14z"/><circle cx="25" cy="41" r="3"/><circle cx="49" cy="33" r="3.500"/><circle cx="73" cy="41" r="3"/>')}
+    ${kartaOkladki('Q', 86, 20, 8, '<path d="M30 58c-1-6-2-10-4-14 8 5 15 3 23-7 8 10 15 12 23 7-2 4-3 8-4 14z"/><circle cx="25" cy="41" r="3"/><circle cx="49" cy="33" r="3.500"/><circle cx="73" cy="41" r="3"/>')}
   </svg>`;
 
   function ekranNowej() {
