@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#b3152a"/>
+  <defs><path id="k" d="M0 76C-46 36-76 9-76-28c0-24 18-41 39-41 15 0 29 8 37 22 8-14 22-22 37-22 21 0 39 17 39 41C76 9 46 36 0 76z"/></defs>
+  <g transform="translate(256 256) scale(1.16) translate(-256 -256)">
+  <g transform="translate(196 262) rotate(-15)">
+    <rect x="-86" y="-122" width="180" height="256" rx="22" fill="#6d0a19"/>
+    <rect x="-90" y="-128" width="180" height="256" rx="22" fill="#ffd9dc"/>
+    <use href="#k" transform="translate(-54 -86) scale(.27)" fill="#b3152a"/>
+  </g>
+  <g transform="translate(304 260) rotate(9)">
+    <rect x="-90" y="-120" width="184" height="258" rx="22" fill="#6d0a19"/>
+    <rect x="-92" y="-128" width="184" height="258" rx="22" fill="#fff"/>
+    <use href="#k" transform="translate(0 2) scale(.86)" fill="#b3152a"/>
+    <use href="#k" transform="translate(-58 -90) scale(.27)" fill="#b3152a"/>
+    <use href="#k" transform="translate(58 92) rotate(180) scale(.27)" fill="#b3152a"/>
+  </g>
+  </g>
+</svg>

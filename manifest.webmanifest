@@ -1,0 +1,17 @@
+{
+  "name": "Tysiąc – licznik punktów",
+  "short_name": "Tysiąc",
+  "description": "Licznik punktów do gry w tysiąca dla 2, 3 lub 4 osób.",
+  "lang": "pl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#b3152a",
+  "theme_color": "#b3152a",
+  "icons": [
+    { "src": "ikony/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikony/ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikony/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
