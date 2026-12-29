@@ -5,8 +5,8 @@
 'use strict';
 
 const PAMIEC = 'tysiac';
-const CZCIONKI = 'tysiac-czcionki';
 const PLIKI = ['./', 'styl.css', 'silnik.js', 'wykres.js', 'chmura.js', 'app.js', 'manifest.webmanifest',
+  'czcionki/rokkitt-latin.woff2', 'czcionki/rokkitt-latin-ext.woff2',
   'ikony/ikona.svg', 'ikony/ikona-180.png', 'ikony/ikona-192.png', 'ikony/ikona-512.png'];
 
 /** Pobiera wszystko naraz i dopiero cały komplet zapisuje: stary app.js nie trafi na nowy silnik.js. */
@@ -20,17 +20,14 @@ async function pobierzKomplet() {
   await Promise.all(komplet.map(([plik, o]) => pamiec.put(plik, o)));
 }
 
-async function zPamieci(zadanie, nazwa, zapisuj) {
-  const pamiec = await caches.open(nazwa);
-  const mam = await pamiec.match(zadanie, { ignoreSearch: !zapisuj });
-  if (mam) return mam;
-  const o = await fetch(zadanie);
-  if (zapisuj && o.ok) await pamiec.put(zadanie, o.clone());
-  return o;
+async function zPamieci(zadanie) {
+  const pamiec = await caches.open(PAMIEC);
+  return (await pamiec.match(zadanie, { ignoreSearch: true })) || fetch(zadanie);
 }
 
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(pobierzKomplet()); });
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+// 'tysiac-czcionki' to czcionki z Google zapisane przez starszą wersję; teraz są w czcionki/.
+self.addEventListener('activate', (e) => e.waitUntil(Promise.all([self.clients.claim(), caches.delete('tysiac-czcionki')])));
 
 // Strona daje znać, gdy cała się wczytała; wcześniej podmiana plików mogłaby je pomieszać.
 self.addEventListener('message', (e) => { if (e.data === 'sprawdz-nowsze') e.waitUntil(pobierzKomplet().catch(() => {})); });
@@ -38,11 +35,8 @@ self.addEventListener('message', (e) => { if (e.data === 'sprawdz-nowsze') e.wai
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const adres = new URL(e.request.url);
-  if (adres.hostname === 'fonts.googleapis.com' || adres.hostname === 'fonts.gstatic.com') {
-    e.respondWith(zPamieci(e.request, CZCIONKI, true));
-  } else if (adres.origin === self.location.origin) {
-    const korzen = new URL('./', self.registration.scope).pathname;
-    const strona = adres.pathname === korzen || adres.pathname === korzen + 'index.html';
-    e.respondWith(zPamieci(strona ? new Request(korzen) : e.request, PAMIEC, false));
-  }
+  if (adres.origin !== self.location.origin) return;
+  const korzen = new URL('./', self.registration.scope).pathname;
+  const strona = adres.pathname === korzen || adres.pathname === korzen + 'index.html';
+  e.respondWith(zPamieci(strona ? new Request(korzen) : e.request));
 });

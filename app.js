@@ -987,13 +987,6 @@
     },
   });
 
-  // Czcionka cyfr doczytuje się w tle; bez internetu zostaje systemowa.
-  const czcionka = document.createElement('link');
-  czcionka.rel = 'stylesheet';
-  czcionka.crossOrigin = 'anonymous'; // bez tego sw.js nie wie, czy pobranie się udało
-  czcionka.href = 'https://fonts.googleapis.com/css2?family=Rokkitt:wght@600..800&display=swap';
-  document.head.append(czcionka);
-
   // Praca bez internetu; na localhost wyłączona, żeby przy zmianach w kodzie nie podsuwała starych plików.
   if (location.protocol === 'https:' && 'serviceWorker' in navigator && !window.claude) {
     window.addEventListener('load', () => {
